@@ -8,6 +8,15 @@
 
 ![Calculator](docs/screenshot-calculator.png)
 
+## Screenshots
+
+Captured from the live site (https://yousefkhames.github.io/meratab/).
+
+<p>
+  <img src="docs/screenshots/live-desktop.png" alt="meratab desktop view" width="640">
+  <img src="docs/screenshots/live-mobile.png" alt="meratab mobile view" width="200">
+</p>
+
 ## Features
 
 - **Net salary payslip** for 2025, 2026 and projected 2027 rules: employee insurance (11%, with the year's floor and cap), annual-method income tax, martyrs fund, optional private insurance and other deductions.
