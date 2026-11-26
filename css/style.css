@@ -76,3 +76,4 @@ details summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .chk span{min-height:0}
 .f input{min-width:0}
 [hidden]{display:none!important}
+@media(max-width:480px){.top{padding:10px 12px;gap:6px}.brand{min-width:0;gap:8px}.brand small{display:none}.brand img{width:32px;height:32px}.tools{gap:6px;flex-shrink:0}.sel select{padding:6px 8px}.pill{padding:7px 12px}}

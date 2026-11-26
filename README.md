@@ -16,7 +16,7 @@
 - **Compare up to 4 job offers**: yearly net, commute cost, in-kind benefits, a ranked verdict and the gap to the best.
 - "Of each extra 1,000 EGP you keep" marginal figure, employer yearly cost, effective deduction rate.
 - Save calculations, copy a share link, export CSV, print.
-- Arabic (RTL) and English, mobile first, nothing leaves your device (localStorage only).
+- Arabic (RTL) and English, mobile first, nothing leaves your device (localStorage only). Installable and works offline after the first visit.
 - **Rules and sources page** that cites every rule used, with the limits listed.
 
 | Compare offers | Desktop | Arabic |

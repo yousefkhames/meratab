@@ -235,3 +235,5 @@
   syncForm(); renderAll(); showTab(state.tab || 'calc');
   window.__meratab = { state: state };
 })();
+
+;if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
