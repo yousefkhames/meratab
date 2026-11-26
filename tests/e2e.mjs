@@ -63,6 +63,7 @@ try {
   ok((await ev(`document.getElementById('gross').value`)) === '25000', 'state persists after reload');
   await click('#shareBtn'); await sleep(200);
   ok((await ev('location.hash')).startsWith('#s='), 'share link writes hash');
+  await ev(`document.getElementById('slip').scrollIntoView()`); await shot('calc-result-en', 412, 860);
   // reverse
   await click('[data-go=rev]'); await type('#target', '8302.5'); await sleep(150);
   const need = await txt('#needVal'); ok(/^(9,999|10,000)/.test(need), 'net->gross 8,302.5 returns ~10,000: ' + need.trim());
@@ -75,6 +76,8 @@ try {
   ok((await ev(`document.querySelectorAll('#cmpResult th.best').length`)) === 1, 'exactly one best offer');
   await click('#addOffer'); ok((await ev(`document.querySelectorAll('.offer').length`)) === 3, 'add third offer');
   await click('[data-rm="2"]'); ok((await ev(`document.querySelectorAll('.offer').length`)) === 2, 'remove offer');
+  await ev(`document.getElementById('cmpResult').scrollIntoView()`); await shot('compare-result', 412, 860);
+  ok(await ev(`getComputedStyle(document.getElementById('mini')).display==='none'`), 'sticky strip hidden outside calculator tab');
   await shot('compare', 412, 860);
   // rules
   await click('[data-go=rules]');

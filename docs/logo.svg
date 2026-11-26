@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Meratab">
+  <rect width="128" height="128" rx="30" fill="#14322e"/>
+  <path d="M24 98V84h16V98zM44 98V68h16v30zM64 98V50h16v48zM84 98V32h16v66z" fill="#f2e6cf"/>
+  <path d="M24 100h76" stroke="#e4572e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="98" cy="30" r="10" fill="#e4572e"/>
+  <path d="M93.5 30h9M98 25.5v9" stroke="#14322e" stroke-width="3" stroke-linecap="round" opacity="0"/>
+</svg>

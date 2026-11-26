@@ -54,7 +54,7 @@
     if (c.other) rows.push([t.mOther, -c.other, 'neg']);
     var h = '<div class="slip-in"><h3>' + esc(title) + '</h3><dl class="lines">';
     rows.forEach(function (r) { h += '<div class="ln ' + r[2] + '"><dt>' + r[0] + '</dt><i></i><dd>' + (r[1] < 0 ? '−' : '') + fmt(Math.abs(r[1])) + '</dd></div>'; });
-    h += '</dl><div class="net"><span>' + t.mNet + '</span><b id="netVal">' + fmt(c.netMonth) + ' <small>' + t.egp + '</small></b></div>';
+    h += '</dl><div class="netbox"><span>' + t.mNet + '</span><b id="netVal">' + fmt(c.netMonth) + ' <small>' + t.egp + '</small></b></div>';
     h += '<div class="facts"><div><small>' + t.yNet + '</small><b>' + fmt(c.netYear, 0) + '</b></div><div><small>' + t.eff + '</small><b>' + pct(c.effectiveRate) + '</b></div></div>';
     h += '<p class="margin">' + t.margin + ' <b>' + fmt(c.marginalKeep * 1000, 0) + '</b> ' + t.egp + '</p>';
     h += '<p class="margin dim">' + t.employer + ': <b>' + fmt(c.employerCostYear, 0) + '</b></p>';
@@ -80,7 +80,7 @@
       var bh = '', lh = '';
       parts.forEach(function (p) {
         var share = tot > 0 ? Math.max(0, p[1]) / tot : 0;
-        if (share <= 0) return;
+        if (share < 0.0005) return;
         bh += '<span class="seg ' + p[0] + '" style="flex:' + share + '"></span>';
         lh += '<li><i class="dot ' + p[0] + '"></i>' + p[2] + ' <b>' + fmt(share * 100, 1) + '</b></li>';
       });
@@ -139,10 +139,10 @@
     h += '</tr></thead><tbody>';
     function row(label, fn, cls) { h += '<tr class="' + (cls || '') + '"><th>' + label + '</th>'; sorted.forEach(function (x) { h += '<td>' + fn(x) + '</td>'; }); h += '</tr>'; }
     row(t.mGross, function (x) { return fmt(x.calc.gross); });
-    row(t.rNetM, function (x) { return fmt(x.calc.netMonth); });
+    row(t.rNetM, function (x) { return fmt(x.calc.netMonth, 2); });
     row(t.rCash, function (x) { return fmt(x.cashYear, 0); });
-    row(t.rCommute, function (x) { return '−' + fmt(x.commuteYear, 0); });
-    row(t.rBen, function (x) { return '+' + fmt(x.benefitsYear, 0); });
+    row(t.rCommute, function (x) { return x.commuteYear ? '−' + fmt(x.commuteYear, 0) : '—'; });
+    row(t.rBen, function (x) { return x.benefitsYear ? '+' + fmt(x.benefitsYear, 0) : '—'; });
     row(t.rTotal, function (x) { return fmt(x.totalValueYear, 0); }, 'tot');
     row(t.eff, function (x) { return pct(x.calc.effectiveRate); });
     row(t.rGap, function (x) { return x.isBest ? '—' : fmt(x.gapToBest, 0); });
