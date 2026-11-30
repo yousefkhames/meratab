@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Start static server and run e2e
+        run: |
+          python3 -m http.server 8080 --directory . &
+          sleep 1
+          node tests/e2e.mjs http://localhost:8080/
